@@ -24,7 +24,7 @@ public final class DeliveryFeeCalculator {
         if (distanceKm < 0) {
             throw new IllegalArgumentException("Distance must be 0 or more: " + distanceKm);
         }
-        if (subtotalPiastres > FREE_DELIVERY_FROM_PIASTRES) {
+        if (subtotalPiastres >= FREE_DELIVERY_FROM_PIASTRES) {
             return 0L;
         }
         return distanceFee(distanceKm);
